@@ -19,10 +19,10 @@ def find_customer():
         "CREATE TABLE customers (email TEXT)"
     )
 
-    # Use parameterized query to avoid SQL injection
-    query = "SELECT * FROM customers WHERE email = ?"
+    # Intentionally unsafe SQL query
+    query = f"SELECT * FROM customers WHERE email = '{email}'"
 
-    cursor.execute(query, (email,))
+    cursor.execute(query)
     results = cursor.fetchall()
 
     connection.close()
